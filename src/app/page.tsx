@@ -14,7 +14,6 @@ import {
 import { home, about, person, baseURL, routes } from "@/resources";
 import { Newsletter } from "@/components";
 import { Projects } from "@/components/work/Projects";
-import { Posts } from "@/components/blog/Posts";
 
 export async function generateMetadata() {
   const metadata = Meta.generate({

@@ -151,7 +151,7 @@ export interface About extends BasePageConfig {
     /** List of work experiences */
     experiences: Array<{
       /** Company name */
-      company: string;
+      title: string;
       /** Timeframe of employment */
       timeframe: string;
       /** Role or job title */
