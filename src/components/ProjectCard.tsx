@@ -1,3 +1,4 @@
+
 "use client";
 
 import {
@@ -15,7 +16,6 @@ interface ProjectCardProps {
   priority?: boolean;
   images: string[];
   title: string;
-  /** Whether the project has a case study page to link to. */
   hasContent: boolean;
   description: string;
   avatars: { src: string; "aria-label"?: string }[];
@@ -24,6 +24,7 @@ interface ProjectCardProps {
 
 export const ProjectCard: React.FC<ProjectCardProps> = ({
   href,
+  priority = false,
   images = [],
   title,
   hasContent,
@@ -31,15 +32,24 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
   avatars,
   link,
 }) => {
+  const validImages = images.filter(
+    (image) => typeof image === "string" && image.trim() !== ""
+  );
+
   return (
     <Column fillWidth gap="m">
-      <Carousel
-        sizes="(max-width: 960px) 100vw, 960px"
-        items={images.map((image) => ({
-          slide: image,
-          alt: title,
-        }))}
-      />
+      {validImages.length > 0 && (
+        <Carousel
+          priority={priority}
+          unoptimized
+          sizes="(max-width: 960px) 100vw, 960px"
+          items={validImages.map((image) => ({
+            slide: image,
+            alt: title,
+          }))}
+        />
+      )}
+
       <Flex
         s={{ direction: "column" }}
         fillWidth
@@ -55,14 +65,23 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
             </Heading>
           </Flex>
         )}
+
         {(avatars?.length > 0 || description?.trim() || hasContent) && (
           <Column flex={7} gap="16">
-            {avatars?.length > 0 && <AvatarGroup avatars={avatars} size="m" reverse />}
+            {avatars?.length > 0 && (
+              <AvatarGroup avatars={avatars} size="m" reverse />
+            )}
+
             {description?.trim() && (
-              <Text wrap="balance" variant="body-default-s" onBackground="neutral-weak">
+              <Text
+                wrap="balance"
+                variant="body-default-s"
+                onBackground="neutral-weak"
+              >
                 {description}
               </Text>
             )}
+
             <Flex gap="24" wrap>
               {hasContent && (
                 <SmartLink
@@ -73,6 +92,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
                   <Text variant="body-default-s">Read case study</Text>
                 </SmartLink>
               )}
+
               {link && (
                 <SmartLink
                   suffixIcon="arrowUpRightFromSquare"
