@@ -29,7 +29,7 @@ const social: Social = [
   {
     name: "Notion",
     icon: "notion",
-    link: "https://www.notion.so",
+    link: "https://app.notion.com/p/HIDON-S-PORTFOLIO-366431aa20bc80eeb1b0db9a9db5c6d7",
     essential: true,
   },
   {
