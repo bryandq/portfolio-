@@ -27,6 +27,12 @@ const social: Social = [
     essential: true,
   },
   {
+    name: "Notion",
+    icon: "notion",
+    link: "https://www.notion.so",
+    essential: true,
+  },
+  {
     name: "LinkedIn",
     icon: "linkedin",
     link: "https://www.linkedin.com/in/bryan-doanq/",
