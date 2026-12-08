@@ -101,7 +101,7 @@ const about: About = {
     ),
   },
   work: {
-    display: true, // set to false to hide this section
+    display: true, 
     title: "Personal Projects",
     experiences: [
       {
@@ -121,12 +121,7 @@ const about: About = {
         ],
         images: [
           // optional: leave the array empty if you don't want to display images
-          {
-            src: "/images/projects/project-01/cover-01.jpg",
-            alt: "Once UI Project",
-            width: 16,
-            height: 9,
-          },
+          
         ],
       },
       {
@@ -170,7 +165,7 @@ const about: About = {
     institutions: [
       {
         name: "Ho Chi Minh University of Banking",
-        description: <>Bachelor of Management Information Systems</>,
+        description: <>Bachelor of Management Information Systems (2023 - 2027)</>,
       },
     ],
   },
@@ -205,8 +200,9 @@ const about: About = {
         title: "BI & Reporting",
         description: (
           <>
-            Mode Analytics (Intermediate: interactive dashboards, data visualization) and Looker
-            Studio (Basic: dashboards, segment and CLV tracking).
+            Mode Analytics (Intermediate: interactive dashboards, data visualization)
+            <br />
+            Looker Studio (Basic: dashboards, segment and CLV tracking).
           </>
         ),
         tags: [{ name: "Mode Analytics" }, { name: "Looker Studio" }],
@@ -260,8 +256,6 @@ const work: Work = {
   label: "Work",
   title: `Projects – ${person.name}`,
   description: `Design and dev projects by ${person.name}`,
-  // Create new project pages by adding a new .mdx file to app/blog/posts
-  // All projects will be listed on the /home and /work routes
 };
 
 export { person, social, newsletter, home, about, work  };
